@@ -1,21 +1,21 @@
 import { useContext } from "react";
 import { BlogContext } from "../Context/BlogContext";
-import BlogCard from "../Components/Blogcard";
+import BlogCard from "./BlogCard";
 
-const MyBlogs = () => {
-  const { myBlogs } = useContext(BlogContext);
+const AllBlogs = () => {
+  const { blogs } = useContext(BlogContext);
 
   return (
-    <div className="page-container">
-      <h2>My Blogs</h2>
-
-      {myBlogs.length === 0 && <p>You have not created any blogs</p>}
-
-      {myBlogs.map((blog, index) => (
-        <BlogCard key={index} blog={blog} index={index} />
-      ))}
+    <div>
+      {blogs.length === 0 && (
+        <p>No blogs available</p>
+      ) || (
+        blogs.map((blog, index) => (
+          <BlogCard key={index} blog={blog} index={index} />
+        ))
+      )}
     </div>
   );
 };
 
-export default MyBlogs;
+export default AllBlogs;

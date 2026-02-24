@@ -1,21 +1,28 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BlogContext } from "../Context/BlogContext";
 
 const Login = () => {
-  const { login } = useContext(BlogContext);
+  const { login, user } = useContext(BlogContext);
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (user) {
+      navigate("/");
+    }
+  }, [user, navigate]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const success = login(email, password);
 
     if (success) {
-      navigate("/dashboard");
+      alert("LoggedIn Successfull");
+      navigate("/");
     } else {
       setError("Invalid Credentials");
     }
@@ -45,8 +52,6 @@ const Login = () => {
         <button type="submit">Login</button>
         {error && <p className="error">{error}</p>}
       </form>
-
-      
     </div>
   );
 };

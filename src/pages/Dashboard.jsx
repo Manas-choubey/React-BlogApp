@@ -1,19 +1,33 @@
 import { useContext } from "react";
 import { BlogContext } from "../Context/BlogContext";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
   const { user } = useContext(BlogContext);
+  const navigate = useNavigate();
+
+  const handleCreateClick = () => {
+    if (!user) {
+      navigate("/signup");
+    } else {
+      navigate("/create");
+    }
+  };
 
   return (
     <div className="dashboard">
-      <h2>Welcome, {user.name}</h2>
-      
+      <h2>
+        {user && `Welcome, ${user.name}` || "Welcome to the Blog App"}
+      </h2>
 
       <div className="dashboard-cards">
-        <Link to="/create" className="dash-card">Create Blog</Link>
-        
-        <Link to="/blogs" className="dash-card">All Blogs</Link>
+        <button onClick={handleCreateClick} className="dash-card">
+          Create Blog
+        </button>
+
+        <Link to="/blogs" className="dash-card">
+          All Blogs
+        </Link>
       </div>
     </div>
   );
